@@ -1,0 +1,23 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: migrate
+spec:
+  schedule: 0 * * * *
+  jobTemplate:
+    spec:
+      completions: 1
+      activeDeadlineSeconds: 60
+      template:
+        metadata:
+          labels:
+            task: migration
+        spec:
+          containers:
+          - image: 10.97.40.62:5000/simpleapp:v1
+            name: migrate
+            command:
+            - python3
+            - migrate.py
+            resources: {}
+          restartPolicy: Never
