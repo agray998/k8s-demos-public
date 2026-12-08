@@ -1,0 +1,11 @@
+apiVersion: policy.linkerd.io/v1beta3
+kind: Server
+metadata:
+  name: demo-server
+spec:
+  accessPolicy: deny
+  podSelector:
+    matchLabels:
+      app: authtest
+  port: 80
+  proxyProtocol: HTTP/1
