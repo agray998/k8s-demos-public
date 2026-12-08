@@ -1,0 +1,8 @@
+apiVersion: policy.linkerd.io/v1alpha1
+kind: MeshTLSAuthentication
+metadata:
+  name: demo-get-authn
+spec:
+  identityRefs:
+    - kind: ServiceAccount
+      name: demo
