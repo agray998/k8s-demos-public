@@ -1,0 +1,13 @@
+apiVersion: policy.linkerd.io/v1alpha1
+kind: AuthorizationPolicy
+metadata:
+  name: demo-get-policy
+spec:
+  targetRef:
+    group: policy.linkerd.io
+    kind: Server
+    name: demo-server
+  requiredAuthenticationRefs:
+    - name: demo-get-authn
+      kind: MeshTLSAuthentication
+      group: policy.linkerd.io
