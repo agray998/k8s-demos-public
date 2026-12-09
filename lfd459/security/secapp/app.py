@@ -1,11 +1,13 @@
 from flask import Flask, url_for, Response
 import requests
+from os import getenv
 
 app = Flask(__name__)
+namespace = getenv("namespace", "default")
 
 @app.route('/<svc>/<port>/<path>')
 def proxy(svc, port, path):
-  return Response(requests.get(f'http://{svc}:{port}/{path}'))
+  return Response(requests.get(f'http://{svc}.{namespace}.svc.cluster.local:{port}/{path}'))
 
 @app.route('/')
 def home():
@@ -13,7 +15,7 @@ def home():
     token = f.read()
     f.close()
     auth = {"Authorization": f"Bearer {token}"}
-    svc = requests.get("https://kubernetes:443/api/v1/namespaces/default/services", headers=auth, verify='/run/secrets/kubernetes.io/serviceaccount/ca.crt')
+    svc = requests.get(f"https://kubernetes:443/api/v1/namespaces/{namespace}/services", headers=auth, verify='/run/secrets/kubernetes.io/serviceaccount/ca.crt')
     if svc.status_code != 200:
       r = Response(svc)
       r.status_code = svc.status_code
