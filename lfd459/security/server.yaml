@@ -6,6 +6,6 @@ spec:
   accessPolicy: deny
   podSelector:
     matchLabels:
-      app: authtest
+      app: simple
   port: 80
   proxyProtocol: HTTP/1
