@@ -13,8 +13,13 @@ def home():
     token = f.read()
     f.close()
     auth = {"Authorization": f"Bearer {token}"}
-    svc = requests.get("https://kubernetes:443/api/v1/namespaces/default/services", headers=auth, verify='/run/secrets/kubernetes.io/serviceaccount/ca.crt').json()
-    data = [(s["metadata"]["name"], s["spec"]["ports"][0]["port"], s["metadata"].get("annotations", dict()).get("indexPath", "index.html")) for s in svc.get('items', [])]
+    svc = requests.get("https://kubernetes:443/api/v1/namespaces/default/services", headers=auth, verify='/run/secrets/kubernetes.io/serviceaccount/ca.crt')
+    if svc.status_code != 200:
+      r = Response(svc)
+      r.status_code = svc.status_code
+      return r
+    svcs = svc.json()
+    data = [(s["metadata"]["name"], s["spec"]["ports"][0]["port"], s["metadata"].get("annotations", dict()).get("indexPath", "index.html")) for s in svcs.get('items', [])]
     return f'''
     <head>
       <title>Services</title>
