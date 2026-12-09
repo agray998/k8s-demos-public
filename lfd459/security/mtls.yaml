@@ -5,4 +5,4 @@ metadata:
 spec:
   identityRefs:
     - kind: ServiceAccount
-      name: demo
+      name: service-getter-sa
