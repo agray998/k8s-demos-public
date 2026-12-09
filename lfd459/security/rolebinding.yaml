@@ -1,12 +1,11 @@
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
- name: secret-rb
+ name: service-getter-rb
 subjects:
 - kind: ServiceAccount
-  name: secret-access-sa
+  name: service-getter-sa
 roleRef:
  kind: ClusterRole
- name: secret-access-cr
+ name: service-getter-cr
  apiGroup: rbac.authorization.k8s.io
-
